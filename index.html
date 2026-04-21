@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator Risc Cardiovascular</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0eb;
+    --surface: #fffdf9;
+    --border: #e8dfd4;
+    --text: #1a1208;
+    --muted: #7a6a56;
+    --accent: #c0392b;
+    --accent-light: #fdf0ef;
+    --green: #1a7a4a;
+    --green-light: #edfaf3;
+    --orange: #d4700a;
+    --orange-light: #fef6ea;
+    --red: #c0392b;
+    --red-light: #fdf0ef;
+    --shadow: 0 2px 20px rgba(26,18,8,0.08);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 16px 80px;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .header-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    background: var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: heartbeat 1.6s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.12); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.08); }
+    56% { transform: scale(1); }
+  }
+
+  .header-icon svg { width: 32px; height: 32px; fill: white; }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 300;
+    max-width: 420px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .disclaimer {
+    display: inline-block;
+    margin-top: 14px;
+    background: var(--orange-light);
+    border: 1px solid #f0c080;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.78rem;
+    color: var(--orange);
+    font-weight: 500;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    max-width: 680px;
+    margin: 0 auto 24px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-icon {
+    width: 28px; height: 28px;
+    background: var(--accent-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  @media (max-width: 480px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  input[type="number"], select {
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+  }
+
+  input[type="number"]:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(192,57,43,0.12);
+  }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a6a56' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  .toggle-group {
+    display: flex;
+    gap: 8px;
+  }
+
+  .toggle-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .toggle-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .toggle-btn:hover:not(.active) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hint {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .calc-btn {
+    display: block;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto 32px;
+    padding: 16px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(192,57,43,0.3);
+    letter-spacing: 0.01em;
+  }
+
+  .calc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(192,57,43,0.35);
+  }
+
+  .calc-btn:active { transform: translateY(0); }
+
+  /* Results */
+  #result-section { display: none; max-width: 680px; margin: 0 auto; }
+
+  .result-card {
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 20px;
+    border: 2px solid;
+    animation: fadeUp 0.4s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-card.verde {
+    background: var(--green-light);
+    border-color: var(--green);
+  }
+
+  .result-card.moderat {
+    background: var(--orange-light);
+    border-color: var(--orange);
+  }
+
+  .result-card.ridicat {
+    background: var(--red-light);
+    border-color: var(--red);
+  }
+
+  .result-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .result-emoji {
+    font-size: 2.8rem;
+    line-height: 1;
+  }
+
+  .result-label {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    line-height: 1.1;
+  }
+
+  .result-card.verde .result-label { color: var(--green); }
+  .result-card.moderat .result-label { color: var(--orange); }
+  .result-card.ridicat .result-label { color: var(--red); }
+
+  .result-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  /* Score bar */
+  .score-section {
+    margin: 20px 0;
+  }
+
+  .score-bar-wrap {
+    background: rgba(0,0,0,0.08);
+    border-radius: 99px;
+    height: 12px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.8s cubic-bezier(.25,.8,.25,1);
+  }
+
+  .verde .score-bar-fill { background: var(--green); }
+  .moderat .score-bar-fill { background: var(--orange); }
+  .ridicat .score-bar-fill { background: var(--red); }
+
+  .score-label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  /* Factori */
+  .factori-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .factor-chip {
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,0,0,0.05);
+    color: var(--text);
+  }
+
+  .factor-chip.risc { background: rgba(192,57,43,0.12); color: var(--red); }
+  .factor-chip.ok { background: rgba(26,122,74,0.1); color: var(--green); }
+
+  /* Recomandări */
+  .reco-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.5s ease 0.15s both;
+  }
+
+  .reco-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .reco-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .reco-list li {
+    display: flex;
+    gap: 12px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    padding: 10px 14px;
+    background: var(--bg);
+    border-radius: 10px;
+    border-left: 3px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .reco-list li:hover { border-left-color: var(--accent); }
+  .reco-list li .ico { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+  .redo-btn {
+    display: block;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px;
+    background: transparent;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.18s;
+    font-weight: 500;
+  }
+
+  .redo-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .bmi-info {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .error-msg {
+    color: var(--red);
+    font-size: 0.82rem;
+    margin-top: 4px;
+    display: none;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  footer strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-icon">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+  </div>
+  <h1>Calculator Risc<br>Cardiovascular</h1>
+  <p class="subtitle">Evaluare educațională bazată pe factorii principali de risc. Completează câmpurile de mai jos pentru a primi o estimare personalizată.</p>
+  <span class="disclaimer">⚠️ Scop educațional — nu înlocuiește consultul medical</span>
+</header>
+
+<!-- FORM -->
+<div class="card" id="form-section">
+
+  <!-- Date de baza -->
+  <div class="section-title">
+    <span class="section-icon">👤</span> Date generale
+  </div>
+  <div class="form-grid">
+    <div class="form-group">
+      <label>Vârstă (ani)</label>
+      <input type="number" id="varsta" min="18" max="100" placeholder="ex. 45">
+      <span class="error-msg" id="err-varsta">Introduceți vârsta (18–100)</span>
+    </div>
+    <div class="form-group">
+      <label>Sex biologic</label>
+      <select id="sex">
+        <option value="">— Selectează —</option>
+        <option value="M">Masculin</option>
+        <option value="F">Feminin</option>
+      </select>
+      <span class="error-msg" id="err-sex">Selectați sexul</span>
+    </div>
+    <div class="form-group">
+      <label>Greutate (kg)</label>
+      <input type="number" id="greutate" min="30" max="300" placeholder="ex. 80">
+    </div>
+    <div class="form-group">
+      <label>Înălțime (cm)</label>
+      <input type="number" id="inaltime" min="100" max="250" placeholder="ex. 170">
+      <span class="bmi-info" id="bmi-display"></span>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Tensiune & Colesterol -->
+  <div class="section-title">
+    <span class="section-icon">🩺</span> Date clinice
+  </div>
+  <div class="form-grid">
+    <div class="form-group">
+      <label>Tensiune sistolică (mmHg)</label>
+      <input type="number" id="tensiune" min="70" max="250" placeholder="ex. 130">
+      <span class="hint">Valoarea de sus (ex. 130 din 130/80)</span>
+    </div>
+    <div class="form-group">
+      <label>Colesterol total (mg/dL)</label>
+      <input type="number" id="colesterol" min="100" max="500" placeholder="ex. 200">
+      <span class="hint">Din analize de sânge</span>
+    </div>
+    <div class="form-group">
+      <label>Glicemie (mg/dL)</label>
+      <input type="number" id="glicemie" min="40" max="600" placeholder="ex. 95">
+      <span class="hint">À jeun (pe nemâncate)</span>
+    </div>
+    <div class="form-group">
+      <label>Trigliceride (mg/dL)</label>
+      <input type="number" id="trigliceride" min="0" max="1000" placeholder="ex. 150">
+      <span class="hint">Din analize de sânge</span>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Antecedente -->
+  <div class="section-title">
+    <span class="section-icon">📋</span> Antecedente medicale
+  </div>
+  <div class="form-grid">
+    <div class="form-group">
+      <label>Diabet zaharat</label>
+      <div class="toggle-group">
+        <button class="toggle-btn" data-id="diabet" data-val="0" onclick="toggle(this)">Nu</button>
+        <button class="toggle-btn" data-id="diabet" data-val="1" onclick="toggle(this)">Da</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Hipertensiune arterială diagnosticată</label>
+      <div class="toggle-group">
+        <button class="toggle-btn" data-id="hta" data-val="0" onclick="toggle(this)">Nu</button>
+        <button class="toggle-btn" data-id="hta" data-val="1" onclick="toggle(this)">Da</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Boli cardiace anterioare</label>
+      <div class="toggle-group">
+        <button class="toggle-btn" data-id="cardiopatie" data-val="0" onclick="toggle(this)">Nu</button>
+        <button class="toggle-btn" data-id="cardiopatie" data-val="1" onclick="toggle(this)">Da</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Istoric AVC / accident vascular</label>
+      <div class="toggle-group">
+        <button class="toggle-btn" data-id="avc" data-val="0" onclick="toggle(this)">Nu</button>
+        <button class="toggle-btn" data-id="avc" data-val="1" onclick="toggle(this)">Da</button>
+      </div>
+    </div>
+    <div class="form-group full">
+      <label>Istoric familial boli cardiovasculare (rude de gradul 1 &lt; 65 ani)</label>
+      <div class="toggle-group">
+        <button class="toggle-btn" data-id="familial" data-val="0" onclick="toggle(this)">Nu</button>
+        <button class="toggle-btn" data-id="familial" data-val="1" onclick="toggle(this)">Da</button>
+      </div>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- Stil de viata -->
+  <div class="section-title">
+    <span class="section-icon">🌿</span> Stil de viață
+  </div>
+  <div class="form-grid">
+    <div class="form-group">
+      <label>Fumează</label>
+      <div class="toggle-group">
+        <button class="toggle-btn" data-id="fumat" data-val="0" onclick="toggle(this)">Nu</button>
+        <button class="toggle-btn" data-id="fumat" data-val="1" onclick="toggle(this)">Activ</button>
+        <button class="toggle-btn" data-id="fumat" data-val="0.5" onclick="toggle(this)">Fost</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Consum de alcool</label>
+      <select id="alcool">
+        <option value="0">Nu consum</option>
+        <option value="0">Ocazional (1–2/săpt.)</option>
+        <option value="1">Moderat (zilnic, cantitate mică)</option>
+        <option value="2">Excesiv (zilnic, cantitate mare)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Activitate fizică</label>
+      <select id="activitate">
+        <option value="0">Activă (>150 min/săpt.)</option>
+        <option value="1">Moderată (60–150 min/săpt.)</option>
+        <option value="2">Sedentară (&lt;60 min/săpt.)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Alimentație</label>
+      <select id="alimentatie">
+        <option value="0">Echilibrată / mediteraneană</option>
+        <option value="1">Mixtă / uneori nesănătoasă</option>
+        <option value="2">Bogată în grăsimi / ultra-procesate</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Stres cronic / burnout</label>
+      <div class="toggle-group">
+        <button class="toggle-btn" data-id="stres" data-val="0" onclick="toggle(this)">Nu</button>
+        <button class="toggle-btn" data-id="stres" data-val="1" onclick="toggle(this)">Da</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Somn insuficient (&lt;6h/noapte)</label>
+      <div class="toggle-group">
+        <button class="toggle-btn" data-id="somn" data-val="0" onclick="toggle(this)">Nu</button>
+        <button class="toggle-btn" data-id="somn" data-val="1" onclick="toggle(this)">Da</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<button class="calc-btn" onclick="calculeaza()">❤️ Calculează riscul meu</button>
+<span class="error-msg" id="err-general" style="display:block;text-align:center;margin-top:-16px;margin-bottom:16px;max-width:680px;margin-left:auto;margin-right:auto;"></span>
+
+<!-- RESULT -->
+<div id="result-section">
+
+  <div class="result-card" id="result-card">
+    <div class="result-header">
+      <div class="result-emoji" id="result-emoji"></div>
+      <div>
+        <div id="result-nivel" class="result-label"></div>
+        <div style="font-size:0.85rem;color:var(--muted);margin-top:4px;" id="result-subtitlu"></div>
+      </div>
+    </div>
+    <div class="score-section">
+      <div class="score-label-row">
+        <span>Scor de risc</span>
+        <span id="score-pct"></span>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-fill" id="score-bar" style="width:0%"></div>
+      </div>
+    </div>
+    <p class="result-desc" id="result-desc"></p>
+    <div id="factori-activi" style="margin-top:16px;"></div>
+  </div>
+
+  <div class="reco-card" id="reco-card">
+    <h3>📋 Recomandări personalizate</h3>
+    <ul class="reco-list" id="reco-list"></ul>
+  </div>
+
+  <button class="redo-btn" onclick="resetForm()">↩ Completează din nou</button>
+</div>
+
+<footer>
+  <strong>Calculator Risc Cardiovascular</strong> — Scop educațional<br>
+  Realizat cu ❤️ · Nu înlocuiește diagnosticul medical · Consultați medicul cardiolog pentru evaluare completă
+</footer>
+
+<script>
+  // State
+  const vals = {
+    diabet: 0, hta: 0, cardiopatie: 0, avc: 0, familial: 0,
+    fumat: 0, stres: 0, somn: 0
+  };
+
+  function toggle(btn) {
+    const id = btn.dataset.id;
+    const val = parseFloat(btn.dataset.val);
+    document.querySelectorAll(`[data-id="${id}"]`).forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    vals[id] = val;
+  }
+
+  // BMI live
+  ['greutate','inaltime'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateBMI);
+  });
+
+  function updateBMI() {
+    const g = parseFloat(document.getElementById('greutate').value);
+    const h = parseFloat(document.getElementById('inaltime').value);
+    const el = document.getElementById('bmi-display');
+    if (g && h && h > 0) {
+      const bmi = (g / ((h/100)**2)).toFixed(1);
+      let cat = bmi < 18.5 ? 'Subponderal' : bmi < 25 ? 'Normal' : bmi < 30 ? 'Supraponderal' : 'Obezitate';
+      el.textContent = `IMC: ${bmi} kg/m² — ${cat}`;
+    } else {
+      el.textContent = '';
+    }
+  }
+
+  function calculeaza() {
+    // Validation
+    let ok = true;
+    const varsta = parseInt(document.getElementById('varsta').value);
+    const sex = document.getElementById('sex').value;
+
+    document.getElementById('err-varsta').style.display = 'none';
+    document.getElementById('err-sex').style.display = 'none';
+    document.getElementById('err-general').style.display = 'none';
+
+    if (!varsta || varsta < 18 || varsta > 100) {
+      document.getElementById('err-varsta').style.display = 'block';
+      ok = false;
+    }
+    if (!sex) {
+      document.getElementById('err-sex').style.display = 'block';
+      ok = false;
+    }
+    if (!ok) return;
+
+    // Collect
+    const greutate = parseFloat(document.getElementById('greutate').value) || null;
+    const inaltime = parseFloat(document.getElementById('inaltime').value) || null;
+    const tensiune = parseFloat(document.getElementById('tensiune').value) || null;
+    const colesterol = parseFloat(document.getElementById('colesterol').value) || null;
+    const glicemie = parseFloat(document.getElementById('glicemie').value) || null;
+    const trigliceride = parseFloat(document.getElementById('trigliceride').value) || null;
+    const alcool = parseInt(document.getElementById('alcool').value);
+    const activitate = parseInt(document.getElementById('activitate').value);
+    const alimentatie = parseInt(document.getElementById('alimentatie').value);
+
+    let bmi = null;
+    if (greutate && inaltime) bmi = greutate / ((inaltime/100)**2);
+
+    // ---- SCORING MODEL ----
+    let score = 0;
+    const factoriRisc = [];
+    const factoriOK = [];
+
+    // Vârstă
+    if (varsta >= 65) { score += 25; factoriRisc.push({ico:'🎂', txt:'Vârstă ≥65 ani'}); }
+    else if (varsta >= 50) { score += 15; factoriRisc.push({ico:'🎂', txt:'Vârstă 50–64 ani'}); }
+    else if (varsta >= 40) { score += 8; }
+    else { factoriOK.push({ico:'🎂', txt:'Vârstă tânără'}); }
+
+    // Sex
+    if (sex === 'M' && varsta < 55) { score += 5; }
+    else if (sex === 'F' && varsta >= 55) { score += 5; }
+
+    // Tensiune
+    if (tensiune !== null) {
+      if (tensiune >= 180) { score += 25; factoriRisc.push({ico:'🩺', txt:`TA ${tensiune} mmHg (critic)`}); }
+      else if (tensiune >= 160) { score += 18; factoriRisc.push({ico:'🩺', txt:`TA ${tensiune} mmHg (HTA grad 2)`}); }
+      else if (tensiune >= 140) { score += 10; factoriRisc.push({ico:'🩺', txt:`TA ${tensiune} mmHg (HTA grad 1)`}); }
+      else if (tensiune <= 130) { factoriOK.push({ico:'🩺', txt:`TA normală (${tensiune} mmHg)`}); }
+    }
+
+    // HTA diagnosticată
+    if (vals.hta) { score += 8; factoriRisc.push({ico:'💊', txt:'HTA diagnosticată'}); }
+
+    // Colesterol
+    if (colesterol !== null) {
+      if (colesterol >= 240) { score += 15; factoriRisc.push({ico:'🧪', txt:`Col. ${colesterol} mg/dL (ridicat)`}); }
+      else if (colesterol >= 200) { score += 7; factoriRisc.push({ico:'🧪', txt:`Col. ${colesterol} mg/dL (limită)`}); }
+      else { factoriOK.push({ico:'🧪', txt:`Colesterol normal`}); }
+    }
+
+    // Trigliceride
+    if (trigliceride !== null) {
+      if (trigliceride >= 500) { score += 12; factoriRisc.push({ico:'💉', txt:`Trigl. ${trigliceride} mg/dL (foarte ridicat)`}); }
+      else if (trigliceride >= 200) { score += 7; factoriRisc.push({ico:'💉', txt:`Trigl. ${trigliceride} mg/dL (ridicat)`}); }
+      else if (trigliceride < 150) { factoriOK.push({ico:'💉', txt:'Trigliceride normale'}); }
+    }
+
+    // Glicemie / Diabet
+    if (vals.diabet) { score += 15; factoriRisc.push({ico:'🍬', txt:'Diabet zaharat'}); }
+    else if (glicemie !== null) {
+      if (glicemie >= 126) { score += 14; factoriRisc.push({ico:'🍬', txt:`Glicemie ${glicemie} mg/dL (posibil diabet)`}); }
+      else if (glicemie >= 100) { score += 7; factoriRisc.push({ico:'🍬', txt:`Prediabet (${glicemie} mg/dL)`}); }
+      else { factoriOK.push({ico:'🍬', txt:'Glicemie normală'}); }
+    }
+
+    // IMC
+    if (bmi !== null) {
+      if (bmi >= 35) { score += 12; factoriRisc.push({ico:'⚖️', txt:`IMC ${bmi.toFixed(1)} (obezitate severă)`}); }
+      else if (bmi >= 30) { score += 8; factoriRisc.push({ico:'⚖️', txt:`IMC ${bmi.toFixed(1)} (obezitate)`}); }
+      else if (bmi >= 25) { score += 4; factoriRisc.push({ico:'⚖️', txt:`IMC ${bmi.toFixed(1)} (supraponderal)`}); }
+      else { factoriOK.push({ico:'⚖️', txt:`IMC normal (${bmi.toFixed(1)})`}); }
+    }
+
+    // Fumat
+    if (vals.fumat === 1) { score += 20; factoriRisc.push({ico:'🚬', txt:'Fumător activ'}); }
+    else if (vals.fumat === 0.5) { score += 5; factoriRisc.push({ico:'🚬', txt:'Fost fumător'}); }
+    else { factoriOK.push({ico:'🚭', txt:'Nefumător'}); }
+
+    // Alcool
+    if (alcool >= 2) { score += 10; factoriRisc.push({ico:'🍺', txt:'Consum excesiv alcool'}); }
+    else if (alcool === 1) { score += 4; }
+    else { factoriOK.push({ico:'🍷', txt:'Fără alcool în exces'}); }
+
+    // Activitate
+    if (activitate === 2) { score += 10; factoriRisc.push({ico:'🛋️', txt:'Stil de viață sedentar'}); }
+    else if (activitate === 1) { score += 4; }
+    else { factoriOK.push({ico:'🏃', txt:'Activitate fizică regulată'}); }
+
+    // Alimentatie
+    if (alimentatie === 2) { score += 8; factoriRisc.push({ico:'🍟', txt:'Alimentație nesănătoasă'}); }
+    else if (alimentatie === 1) { score += 3; }
+    else { factoriOK.push({ico:'🥗', txt:'Alimentație echilibrată'}); }
+
+    // Antecedente grave
+    if (vals.cardiopatie) { score += 30; factoriRisc.push({ico:'💔', txt:'Boală cardiacă anterioară'}); }
+    if (vals.avc) { score += 25; factoriRisc.push({ico:'🧠', txt:'Antecedent AVC'}); }
+    if (vals.familial) { score += 12; factoriRisc.push({ico:'👨‍👩‍👧', txt:'Risc familial cardiovascular'}); }
+
+    // Stres & somn
+    if (vals.stres) { score += 6; factoriRisc.push({ico:'😰', txt:'Stres cronic / burnout'}); }
+    else { factoriOK.push({ico:'😌', txt:'Fără stres cronic'}); }
+    if (vals.somn) { score += 5; factoriRisc.push({ico:'😴', txt:'Somn insuficient'}); }
+    else { factoriOK.push({ico:'😴', txt:'Somn adecvat'}); }
+
+    // Cap score
+    const maxScore = 200;
+    const pct = Math.min(Math.round((score / maxScore) * 100), 100);
+
+    // Determine level
+    let nivel, clasa, emoji, subtitlu, desc;
+
+    if (score >= 70 || vals.cardiopatie || vals.avc) {
+      nivel = 'Risc Cardiovascular RIDICAT';
+      clasa = 'ridicat';
+      emoji = '🔴';
+      subtitlu = 'Necesită consultul urgent al medicului cardiolog';
+      desc = `Evaluarea factorilor tăi de risc indică un nivel ridicat de risc cardiovascular. Prezența mai multor factori cumulați (scor: ${score} pct.) sugerează că sistemul tău cardiovascular este supus unui stres semnificativ. Este esențial să consulți un medic cardiolog cât mai curând posibil pentru o evaluare clinică completă și un plan de tratament personalizat.`;
+    } else if (score >= 35) {
+      nivel = 'Risc Cardiovascular MODERAT';
+      clasa = 'moderat';
+      emoji = '🟡';
+      subtitlu = 'Modificări ale stilului de viață recomandate';
+      desc = `Există mai mulți factori de risc care, combinați, plasează profilul tău cardiovascular la un nivel moderat de risc (scor: ${score} pct.). Acest lucru nu înseamnă că vei dezvolta neapărat o boală cardiacă, dar este un semnal important să acționezi acum — prin schimbări ale stilului de viață și consultul medicului de familie.`;
+    } else {
+      nivel = 'Risc Cardiovascular SCĂZUT';
+      clasa = 'verde';
+      emoji = '🟢';
+      subtitlu = 'Profil cardiovascular favorabil — continuați!';
+      desc = `Felicitări! Profilul tău de risc cardiovascular este favorabil (scor: ${score} pct.). Continuă să menții un stil de viață sănătos și fă-ți analizele de rutină anual. Prevenția rămâne cel mai bun medicament.`;
+    }
+
+    // Recommendations
+    const reco = [];
+
+    if (vals.fumat === 1) reco.push({ico:'🚭', txt:'Renunță la fumat — este cel mai eficient gest individual pentru sănătatea inimii. Există programe gratuite de sprijin și terapie de substituție nicotinică.'});
+    if (tensiune && tensiune >= 140) reco.push({ico:'💊', txt:'Monitorizează zilnic tensiunea arterială. Discută cu medicul despre medicație antihipertensivă și limitează aportul de sare la <5g/zi.'});
+    if (colesterol && colesterol >= 200) reco.push({ico:'🧪', txt:'Solicită un profil lipidic complet (LDL, HDL, trigliceride). Dieta săracă în grăsimi saturate și activitatea fizică pot reduce colesterolul cu 10–20%.'});
+    if (vals.diabet || (glicemie && glicemie >= 100)) reco.push({ico:'🍬', txt:'Monitorizează glicemia regulat. Reducerea carbohidraților rafinați, activitatea fizică și controlul greutății pot îmbunătăți semnificativ toleranța la glucoză.'});
+    if (bmi && bmi >= 25) reco.push({ico:'⚖️', txt:'O reducere chiar modestă a greutății (5–10%) aduce beneficii cardio-metabolice semnificative. Consultă un nutriționist pentru un plan personalizat.'});
+    if (activitate >= 1) reco.push({ico:'🏃', txt:'Țintește minimum 150 de minute de activitate aerobă moderată pe săptămână (mers alert, înot, ciclism). Poți începe cu 10 minute/zi și crește progresiv.'});
+    if (alimentatie >= 1) reco.push({ico:'🥗', txt:'Adoptă dieta mediteraneană: legume, fructe, pește gras (omega-3), ulei de măsline, nuci, leguminoase. Evită ultra-procesatele, mezelurile și grăsimile trans.'});
+    if (alcool >= 1) reco.push({ico:'🍷', txt:'Limitează consumul de alcool la maximum 1 unitate/zi (femei) sau 2 unități/zi (bărbați). Excesul cronic crește tensiunea și dăunează miocardul.'});
+    if (vals.stres) reco.push({ico:'🧘', txt:'Stresul cronic stimulează cortizolul și inflamația. Tehnici de relaxare (meditație, respirație, yoga), somn suficient și suport psihologic pot reduce riscul.'});
+    if (vals.somn) reco.push({ico:'😴', txt:'Somnul de calitate (7–9h/noapte) este esențial pentru recuperarea cardiovasculară. Stabilește un program fix de somn și evită ecranele cu o oră înainte de culcare.'});
+    if (vals.familial) reco.push({ico:'👨‍👩‍👧', txt:'Istoricul familial impune screening mai frecvent. Solicită anual profil lipidic, glicemie, tensiune arterială și ECG după 40 de ani.'});
+    if (clasa !== 'verde') reco.push({ico:'🏥', txt:'Programează o consultație de cardiologie preventivă. Testele ECG, ecocardiografia și testul de efort pot identifica probleme înainte de simptome.'});
+
+    // Always
+    reco.push({ico:'💉', txt:'Analize anuale recomandate: hemogramă, profil lipidic, glicemie, funcție renală, TSH. Vaccinul antigripal reduce riscul de infarct la persoanele cu risc cardiovascular.'});
+    if (clasa === 'verde') reco.push({ico:'✅', txt:'Continuați stilul de viață sănătos! O evaluare medicală anuală de rutină este suficientă pentru monitorizare.'});
+
+    // Render
+    const rc = document.getElementById('result-card');
+    rc.className = `result-card ${clasa}`;
+    document.getElementById('result-emoji').textContent = emoji;
+    document.getElementById('result-nivel').textContent = nivel;
+    document.getElementById('result-subtitlu').textContent = subtitlu;
+    document.getElementById('result-desc').textContent = desc;
+    document.getElementById('score-pct').textContent = `${pct}%`;
+
+    setTimeout(() => {
+      document.getElementById('score-bar').style.width = pct + '%';
+    }, 200);
+
+    // Factori chips
+    let chipsHTML = '<div class="factori-grid">';
+    factoriRisc.forEach(f => {
+      chipsHTML += `<div class="factor-chip risc">${f.ico} ${f.txt}</div>`;
+    });
+    factoriOK.slice(0,4).forEach(f => {
+      chipsHTML += `<div class="factor-chip ok">${f.ico} ${f.txt}</div>`;
+    });
+    chipsHTML += '</div>';
+    document.getElementById('factori-activi').innerHTML = chipsHTML;
+
+    // Recomandări
+    const rl = document.getElementById('reco-list');
+    rl.innerHTML = reco.map(r => `<li><span class="ico">${r.ico}</span><span>${r.txt}</span></li>`).join('');
+
+    // Show
+    document.getElementById('form-section').style.display = 'none';
+    document.querySelector('.calc-btn').style.display = 'none';
+    document.getElementById('result-section').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function resetForm() {
+    document.getElementById('result-section').style.display = 'none';
+    document.getElementById('form-section').style.display = 'block';
+    document.querySelector('.calc-btn').style.display = 'block';
+    document.getElementById('score-bar').style.width = '0%';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
